@@ -11,3 +11,41 @@
 .hero-visual{animation:rise-in .85s .1s ease both}
 @keyframes rise-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Light / dark theme support */
+:root{
+  color-scheme:light;
+  --ink:#18251f;--muted:#69766f;--green:#27745b;--pale:#edf4ef;
+  --line:#e3eae5;--paper:#fbfcfa;--surface:#f2f6f2;--card:#ffffff;
+  --header:rgba(251,252,250,.92);--soft-ink:#4e5d55;--photo:#dfece3;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#edf5ef;--muted:#a8b7ad;--green:#83c6a4;--pale:#20372c;
+  --line:#304238;--paper:#111a16;--surface:#17231c;--card:#1c2a22;
+  --header:rgba(17,26,22,.93);--soft-ink:#c0cec4;--photo:#263b30;
+}
+body{background:var(--paper);color:var(--ink)}
+.site-header{background:var(--header);border-color:var(--line)}
+.nav-links{color:var(--soft-ink)}
+.about-section,.education-section,.projects-section{background:var(--surface)}
+.skill-card,.cert-card,.contact-card{background:var(--card);border-color:var(--line)}
+.secondary,.nav-contact{border-color:var(--line)}
+.secondary:hover,.nav-contact:hover{background:var(--surface);border-color:var(--green)}
+.photo-frame{background:var(--photo);box-shadow:20px 20px 0 var(--surface)}
+.orbit{border-color:var(--line)}
+.floating-note{background:var(--card);border-color:var(--line);box-shadow:0 12px 35px #00000020}
+.note-icon{background:var(--pale);color:var(--green)}
+.tags span{background:var(--pale);color:var(--green)}
+.timeline-item p{color:var(--muted)}
+.institution{color:var(--ink)!important}
+.result{background:var(--pale);color:var(--green)}
+.contact-card a{border-color:var(--line)}
+footer{border-color:var(--line)}
+.footer-inner .brand{color:var(--ink)}
+@media(max-width:760px){.nav-links{background:var(--paper);border-color:var(--line)}}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 .8rem "DM Sans",sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.theme-toggle:hover{border-color:var(--green);transform:translateY(-1px)}
+.theme-toggle span:first-child{font-size:1.05rem;line-height:1}
+@media(max-width:760px){.theme-toggle{margin-left:auto;margin-right:12px}.nav{gap:8px}.menu-toggle{order:3}}
