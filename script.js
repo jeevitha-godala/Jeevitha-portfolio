@@ -16,3 +16,12 @@ navLinks.querySelectorAll("a").forEach((link) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Keep navigation usable when a visitor resizes the browser.
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 760) {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  }
+});
